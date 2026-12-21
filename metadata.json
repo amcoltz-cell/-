@@ -1,0 +1,6 @@
+{
+  "name": "ตามงาน — ระบบติดตามงาน กิจกรรม และโปรเจกต์",
+  "description": "แพลตฟอร์มติดตามงาน กิจกรรมที่ได้รับมอบหมาย และโปรเจกต์ พร้อมแดชบอร์ดสรุปสถานะและระบบแจ้งเตือนกำหนดส่งผ่านอีเมลและ LINE",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

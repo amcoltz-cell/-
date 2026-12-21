@@ -1,0 +1,313 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile and private notification preferences for Email and LINE deadline alerts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "notifyEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lineTargetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "enableEmailAlerts": {
+          "type": "boolean"
+        },
+        "enableLineAlerts": {
+          "type": "boolean"
+        },
+        "remindBeforeDays": {
+          "type": "number"
+        },
+        "dailyDigestTime": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "seededDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "notifyEmail",
+        "lineTargetId",
+        "enableEmailAlerts",
+        "enableLineAlerts",
+        "remindBeforeDays",
+        "dailyDigestTime",
+        "seededDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A project container grouping related tasks and assigned activities.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "color": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "on_hold", "completed", "archived"]
+        },
+        "targetDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "clientOrDepartment": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "description",
+        "color",
+        "status",
+        "targetDate",
+        "clientOrDepartment",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkItem": {
+      "title": "WorkItem",
+      "description": "An individual task, assigned activity, or project milestone with deadline and notification settings.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["task", "activity", "milestone"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "review", "done", "archived"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "urgent"]
+        },
+        "assignedBy": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "assigneeName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Optional start date (YYYY-MM-DD) for multi-day tasks or activities."
+        },
+        "selectedDates": {
+          "type": "array",
+          "description": "Optional bounded list (max 20) of specific YYYY-MM-DD dates chosen for this work item."
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32
+        },
+        "progress": {
+          "type": "number"
+        },
+        "notifyEmail": {
+          "type": "boolean"
+        },
+        "notifyLine": {
+          "type": "boolean"
+        },
+        "remindBeforeDays": {
+          "type": "number"
+        },
+        "lastNotifiedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "title",
+        "description",
+        "itemType",
+        "status",
+        "priority",
+        "assignedBy",
+        "assigneeName",
+        "dueDate",
+        "progress",
+        "notifyEmail",
+        "notifyLine",
+        "remindBeforeDays",
+        "lastNotifiedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Immutable log of Email and LINE deadline notifications sent or previewed.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workItemId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "workItemTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["email", "line"]
+        },
+        "recipient": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["sent", "simulated", "failed"]
+        },
+        "messagePreview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "sentAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "workItemId",
+        "workItemTitle",
+        "channel",
+        "recipient",
+        "deliveryStatus",
+        "messagePreview",
+        "detail",
+        "sentAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and Email/LINE notification configuration owned strictly by userId."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User-owned projects grouping work items."
+    },
+    "/workItems/{itemId}": {
+      "schema": { "$ref": "#/entities/WorkItem" },
+      "description": "Tasks, assigned activities, and milestones tracked by the user."
+    },
+    "/notificationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Append-only history of Email and LINE deadline alerts."
+    }
+  }
+}
